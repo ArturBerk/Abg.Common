@@ -17,5 +17,17 @@ namespace Abg
                 Debug.LogException(e);
             }
         }
+        
+        public static async void Forget(this Awaitable task)
+        {
+            try
+            {
+                await task;
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
     }
 }

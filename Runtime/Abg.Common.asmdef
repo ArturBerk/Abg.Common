@@ -1,6 +1,6 @@
 {
     "name": "Abg.Common",
-    "rootNamespace": "Abg.Common",
+    "rootNamespace": "Abg",
     "references": [
         "Unity.Burst",
         "Unity.Collections",

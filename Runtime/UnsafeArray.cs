@@ -102,7 +102,18 @@ namespace Abg
             elements = AllocatorManager.Allocate<T>(allocatorHandle, source.Length);
             fixed (T* sourcePtr = source)
             {
-                Unsafe.CopyBlock(elements, sourcePtr, (uint)(Unsafe.SizeOf<T>() * length));
+                UnsafeUtility.MemCpy(elements, sourcePtr, UnsafeUtility.SizeOf<T>() * length);
+            }
+        }
+        
+        public UnsafeArray(Span<T> source, AllocatorManager.AllocatorHandle allocator) : this()
+        {
+            allocatorHandle = allocator;
+            length = source.Length;
+            elements = AllocatorManager.Allocate<T>(allocatorHandle, source.Length);
+            fixed (T* sourcePtr = source)
+            {
+                UnsafeUtility.MemCpy(elements, sourcePtr, UnsafeUtility.SizeOf<T>() * length);
             }
         }
 
