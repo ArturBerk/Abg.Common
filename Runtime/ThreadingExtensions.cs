@@ -6,6 +6,18 @@ namespace Abg
 {
     public static class ThreadingExtensions
     {
+        public static async void Forget(this ValueTask task)
+        {
+            try
+            {
+                await task;
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
+        
         public static async void Forget(this Task task)
         {
             try
